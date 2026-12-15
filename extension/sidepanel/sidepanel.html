@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContextRelay</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compact Editorial Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+            <path d="M5 7.5C5 6.12 6.12 5 7.5 5H13.5L19 10.5V16.5C19 17.88 17.88 19 16.5 19H7.5C6.12 19 5 17.88 5 16.5V7.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M9.5 12H15M12.5 9.5L15 12L12.5 14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-row">
+            <h1 class="brand-title" data-i18n="appName">ContextRelay</h1>
+            <button id="tierBadgeBtn" type="button" class="tier-badge" data-tier="free">Free</button>
+          </div>
+          <div id="platformStatus" class="platform-status" data-connected="false">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="platformStatusText">Open any supported AI chat</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="langToggleBtn" type="button" class="lang-btn" title="Switch Language">EN</button>
+    </header>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="tabbar" role="tablist" aria-label="ContextRelay Sections">
+      <button type="button" class="tab-btn" role="tab" id="tabBtnVault" data-tab="vault" aria-selected="true" aria-controls="panelVault" data-i18n="navVault">Vault</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnHandoff" data-tab="handoff" aria-selected="false" aria-controls="panelHandoff" data-i18n="navHandoff">Handoff</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnSettings" data-tab="settings" aria-selected="false" aria-controls="panelSettings" data-i18n="navSettings">Settings</button>
+    </nav>
+
+    <!-- Live Status Toast Banner -->
+    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+      <!-- PANEL 1: HIERARCHICAL CONTEXT VAULT -->
+      <section id="panelVault" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnVault">
+        <div class="vault-toolbar">
+          <div class="search-box">
+            <input id="searchInput" type="search" class="text-input search-input" placeholder="Search cards, /slug, or tags…" autocomplete="off">
+          </div>
+          <div class="toolbar-actions">
+            <button id="newFolderBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="btnNewFolder">+ Folder</button>
+            <button id="newCardBtn" type="button" class="btn btn-primary btn-sm" data-i18n="btnNewCard">+ Card</button>
+          </div>
+        </div>
+
+        <!-- Hierarchical Folder Strip / Tree -->
+        <div class="folder-section">
+          <div id="folderTree" class="folder-tree" role="tree" aria-label="Folders"></div>
+        </div>
+
+        <!-- Context Cards Feed -->
+        <div id="cardsList" class="cards-list"></div>
+
+        <!-- Empty State -->
+        <div id="emptyCardsState" class="empty-state" hidden>
+          <p class="empty-title" data-i18n="emptyCardsTitle">No context cards here yet</p>
+          <p class="empty-hint" data-i18n="emptyCardsHint">Create a reusable card for your role, coding rules, or project brief — then insert it into any AI in one click.</p>
+        </div>
+
+        <footer class="vault-footer">
+          <p class="shortcut-hint" data-i18n="shortcutHint">Tip: Type / in any supported AI prompt or press Alt+I for instant card recall.</p>
+          <p id="usageSummary" class="usage-summary"></p>
+        </footer>
+      </section>
+
+      <!-- PANEL 2: CROSS-AI CHAT HANDOFF -->
+      <section id="panelHandoff" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnHandoff" hidden>
+        <div class="section-card">
+          <h2 class="card-heading" data-i18n="handoffTitle">1-Click Cross-AI Chat Handoff</h2>
+          <p class="card-subcopy" data-i18n="handoffSubtitle">Move an active conversation from one AI to another without losing context or leaking secrets.</p>
+
+          <div class="handoff-capture-row">
+            <button id="captureChatBtn" type="button" class="btn btn-primary btn-full" data-i18n="handoffCaptureBtn">Capture Active Chat</button>
+          </div>
+
+          <p id="captureMetaText" class="meta-line" hidden></p>
+
+          <details id="manualTranscriptDetails" class="manual-details">
+            <summary class="manual-summary" data-i18n="handoffManualSummary">Or paste a conversation manually</summary>
+            <div class="manual-body">
+              <textarea id="manualTranscriptInput" class="textarea-input" rows="4" placeholder="User: Help me design a PostgreSQL schema...&#10;Assistant: Here is a normalized approach..."></textarea>
+              <button id="buildManualBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="handoffBuildManualBtn">Build Handoff Brief</button>
+            </div>
+          </details>
+        </div>
+
+        <!-- Shield & Compression Controls -->
+        <div class="section-card">
+          <div class="control-row">
+            <label class="switch-label" for="handoffShieldToggle">
+              <input id="handoffShieldToggle" type="checkbox" checked>
+              <span data-i18n="handoffShieldLabel">Local Secret Shield</span>
+            </label>
+            <span id="shieldStatusPill" class="shield-pill" data-state="clean">Shield active · 0 secrets detected</span>
+          </div>
+
+          <div class="turns-row">
+            <span class="field-mini-label" data-i18n="handoffTurnsLabel">Recent turns to keep</span>
+            <div id="turnsSegmented" class="segmented" role="group" aria-label="Recent turns to keep">
+              <button type="button" class="seg-btn" data-turns="4">4</button>
+              <button type="button" class="seg-btn" data-turns="6" data-active="true">6</button>
+              <button type="button" class="seg-btn" data-turns="10">10</button>
+              <button type="button" class="seg-btn" data-turns="all" data-i18n="handoffTurnsAll">All</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-header-row">
+              <label for="handoffBriefInput" class="field-mini-label" data-i18n="handoffPreviewLabel">Handoff Brief Preview (editable)</label>
+              <button id="copyBriefBtn" type="button" class="link-btn" data-i18n="handoffCopyBriefBtn">Copy Brief</button>
+            </div>
+            <textarea id="handoffBriefInput" class="textarea-input brief-textarea" rows="7" placeholder="Click &quot;Capture Active Chat&quot; on ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok — or paste a chat above."></textarea>
+          </div>
+        </div>
+
+        <!-- 6 Destination AI Launchers -->
+        <div class="section-card">
+          <div class="field-header-row">
+            <span class="field-mini-label" data-i18n="handoffSendTitle">Launch &amp; auto-fill in:</span>
+            <span id="handoffQuotaLabel" class="quota-chip"></span>
+          </div>
+          <div id="targetAiGrid" class="target-grid"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: SETTINGS, PRO & PORTABILITY -->
+      <section id="panelSettings" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnSettings" hidden>
+        <!-- Plan & License -->
+        <div class="section-card plan-card">
+          <div class="field-header-row">
+            <h2 class="card-heading" data-i18n="settingsPlanTitle">ContextRelay Pro</h2>
+            <span id="settingsTierPill" class="tier-pill" data-tier="free">Free</span>
+          </div>
+          <p id="settingsPlanDesc" class="card-subcopy" data-i18n="settingsPlanFreeDesc"></p>
+          <a id="getProLink" class="btn btn-primary btn-full link-as-btn" href="https://ko-fi.com/juanwar89/shop" target="_blank" rel="noopener noreferrer" data-i18n="btnGetPro">Get Pro Lifetime ($19)</a>
+
+          <div class="license-box">
+            <label for="licenseKeyInput" class="field-mini-label" data-i18n="fieldLicenseKey">Activate License Key</label>
+            <div class="inline-form">
+              <input id="licenseKeyInput" type="text" class="text-input mono-input" placeholder="CR-PRO-XXXX-XXXX-CCCC" autocomplete="off">
+              <button id="activateKeyBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="btnActivateKey">Activate</button>
+            </div>
+            <button id="deactivateKeyBtn" type="button" class="link-btn danger-link" data-i18n="btnDeactivateKey" hidden>Remove Key</button>
+          </div>
+        </div>
+
+        <!-- Local Secret Shield Preferences -->
+        <div class="section-card">
+          <h2 class="card-heading" data-i18n="settingsShieldTitle">Local Secret Shield</h2>
+          <label class="switch-label" for="prefScrubDefault">
+            <input id="prefScrubDefault" type="checkbox" checked>
+            <span data-i18n="settingsShieldDefault">Auto-scrub API keys, JWTs, emails, cards &amp; tax IDs on Handoff</span>
+          </label>
+          <div class="field-group">
+            <label for="customScrubInput" class="field-mini-label" data-i18n="settingsCustomTermsLabel">Custom terms to scrub (Pro — one per line)</label>
+            <textarea id="customScrubInput" class="textarea-input" rows="3" placeholder="Acme Corp&#10;Project Falcon&#10;internal-db.local"></textarea>
+            <button id="saveCustomTermsBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="btnSaveTerms">Save Custom Rules</button>
+          </div>
+        </div>
+
+        <!-- Export & Import Portability -->
+        <div class="section-card">
+          <h2 class="card-heading" data-i18n="settingsPortabilityTitle">Zero Lock-In Export &amp; Backup</h2>
+          <div class="stack-actions">
+            <button id="exportMdBtn" type="button" class="btn btn-secondary btn-full" data-i18n="btnExportMd">Export Markdown (.md)</button>
+            <button id="exportJsonBtn" type="button" class="btn btn-secondary btn-full" data-i18n="btnExportJson">Backup Vault (.json) · Pro</button>
+            <button id="importJsonBtn" type="button" class="btn btn-secondary btn-full" data-i18n="btnImportJson">Import Backup (.json) · Pro</button>
+            <input id="importJsonFile" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+
+        <!-- General Preferences -->
+        <div class="section-card">
+          <h2 class="card-heading" data-i18n="settingsPrefsTitle">Preferences</h2>
+          <label class="switch-label" for="prefFloatingPill">
+            <input id="prefFloatingPill" type="checkbox" checked>
+            <span data-i18n="prefFloatingPill">Show subtle floating quick-inject pill inside AI chats</span>
+          </label>
+          <div class="field-group">
+            <label for="prefLangSelect" class="field-mini-label" data-i18n="prefLanguage">Interface Language</label>
+            <select id="prefLangSelect" class="select-input">
+              <option value="auto" data-i18n="langAuto">Auto (Browser)</option>
+              <option value="en" data-i18n="langEn">English</option>
+              <option value="es" data-i18n="langEs">Español</option>
+            </select>
+          </div>
+          <button id="resetStarterBtn" type="button" class="link-btn" data-i18n="btnResetStarter">Restore Starter Templates</button>
+        </div>
+
+        <!-- 100% Local Privacy Guarantee -->
+        <div class="privacy-card">
+          <strong class="privacy-title" data-i18n="privacyBadgeTitle">100% Local &amp; Private</strong>
+          <p class="privacy-desc" data-i18n="privacyBadgeDesc"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- NATIVE DIALOG: CREATE / EDIT CONTEXT CARD -->
+  <dialog id="cardDialog" class="modal-dialog">
+    <form id="cardForm" class="modal-form" method="dialog">
+      <div class="modal-head">
+        <h3 id="cardDialogTitle" class="modal-title">New Context Card</h3>
+        <button type="button" class="icon-close-btn" data-close-dialog="cardDialog" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <input id="cardIdField" type="hidden">
+
+        <div class="field-group">
+          <label for="cardTitleField" class="field-mini-label" data-i18n="fieldTitle">Title</label>
+          <input id="cardTitleField" type="text" class="text-input" maxlength="90" required>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <label for="cardSlugField" class="field-mini-label" data-i18n="fieldSlug">Quick /slash command</label>
+            <input id="cardSlugField" type="text" class="text-input mono-input" maxlength="28">
+          </div>
+          <div class="field-group">
+            <label for="cardFolderField" class="field-mini-label" data-i18n="fieldFolder">Folder</label>
+            <select id="cardFolderField" class="select-input"></select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="cardTagsField" class="field-mini-label" data-i18n="fieldTags">Tags (comma separated)</label>
+          <input id="cardTagsField" type="text" class="text-input">
+        </div>
+
+        <div class="field-group">
+          <div class="field-header-row">
+            <label for="cardContentField" class="field-mini-label" data-i18n="fieldContent">Reusable Context (Markdown supported)</label>
+            <button id="testCardShieldBtn" type="button" class="link-btn" data-i18n="btnTestShield">Preview Shield</button>
+          </div>
+          <textarea id="cardContentField" class="textarea-input" rows="7" required></textarea>
+          <p id="cardTokensHint" class="meta-line"></p>
+          <p id="cardShieldPreview" class="shield-inline-note" hidden></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close-dialog="cardDialog" data-i18n="btnCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" data-i18n="btnSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- NATIVE DIALOG: CREATE / RENAME FOLDER -->
+  <dialog id="folderDialog" class="modal-dialog">
+    <form id="folderForm" class="modal-form" method="dialog">
+      <div class="modal-head">
+        <h3 id="folderDialogTitle" class="modal-title">New Folder</h3>
+        <button type="button" class="icon-close-btn" data-close-dialog="folderDialog" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <input id="folderIdField" type="hidden">
+        <div class="field-group">
+          <label for="folderNameField" class="field-mini-label" data-i18n="fieldFolderName">Folder Name</label>
+          <input id="folderNameField" type="text" class="text-input" maxlength="60" required>
+        </div>
+        <div class="field-group">
+          <label for="folderParentField" class="field-mini-label" data-i18n="fieldParentFolder">Parent Folder (optional)</label>
+          <select id="folderParentField" class="select-input"></select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close-dialog="folderDialog" data-i18n="btnCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" data-i18n="btnSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- NATIVE DIALOG: CONFIRM DELETE -->
+  <dialog id="deleteDialog" class="modal-dialog">
+    <div class="modal-form">
+      <div class="modal-head">
+        <h3 class="modal-title" data-i18n="dialogDeleteTitle">Confirm Delete</h3>
+        <button type="button" class="icon-close-btn" data-close-dialog="deleteDialog" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteConfirmMsg" class="card-subcopy"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close-dialog="deleteDialog" data-i18n="btnCancel">Cancel</button>
+        <button id="confirmDeleteBtn" type="button" class="btn btn-danger" data-i18n="btnDelete">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG: UPGRADE TO PRO -->
+  <dialog id="upgradeDialog" class="modal-dialog">
+    <div class="modal-form">
+      <div class="modal-head">
+        <h3 class="modal-title" data-i18n="upgradeModalTitle">Upgrade to ContextRelay Pro</h3>
+        <button type="button" class="icon-close-btn" data-close-dialog="upgradeDialog" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="upgradeReasonNote" class="upgrade-reason" hidden></p>
+        <p class="card-subcopy" data-i18n="upgradeModalPitch"></p>
+        <ul class="pro-feature-list">
+          <li data-i18n="upgradeFeature1">Unlimited nested Folders &amp; Context Cards</li>
+          <li data-i18n="upgradeFeature2">Unlimited Cross-AI Chat Handoffs across all 6 AIs</li>
+          <li data-i18n="upgradeFeature3">Custom Secret Shield rules (client/company names)</li>
+          <li data-i18n="upgradeFeature4">Full Vault JSON Backup &amp; Restore anytime</li>
+        </ul>
+      </div>
+      <div class="modal-foot modal-foot-stack">
+        <a id="upgradeCheckoutLink" class="btn btn-primary btn-full link-as-btn" href="https://ko-fi.com/juanwar89/shop" target="_blank" rel="noopener noreferrer" data-i18n="btnGetPro">Get Pro Lifetime ($19)</a>
+        <button id="openLicenseEntryBtn" type="button" class="btn btn-secondary btn-full" data-i18n="btnOpenSettingsKey">I Have a License Key</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

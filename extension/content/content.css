@@ -1,0 +1,8 @@
+/* ContextRelay host mount — all UI styles live isolated inside Shadow DOM */
+#contextrelay-shadow-host {
+  all: initial;
+  position: fixed;
+  z-index: 2147483640;
+  pointer-events: none;
+  inset: 0;
+}
