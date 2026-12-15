@@ -83,7 +83,8 @@
           <p class="card-subcopy" data-i18n="handoffSubtitle">Move an active conversation from one AI to another without losing context or leaking secrets.</p>
 
           <div class="handoff-capture-row">
-            <button id="captureChatBtn" type="button" class="btn btn-primary btn-full" data-i18n="handoffCaptureBtn">Capture Active Chat</button>
+            <button id="captureChatBtn" type="button" class="btn btn-primary" data-i18n="handoffCaptureBtn">Capture Active Chat</button>
+            <button id="exportChatMdBtn" type="button" class="btn btn-secondary" data-i18n="handoffExportMdBtn">Export Chat (.md)</button>
           </div>
 
           <p id="captureMetaText" class="meta-line" hidden></p>
@@ -120,7 +121,10 @@
           <div class="field-group">
             <div class="field-header-row">
               <label for="handoffBriefInput" class="field-mini-label" data-i18n="handoffPreviewLabel">Handoff Brief Preview (editable)</label>
-              <button id="copyBriefBtn" type="button" class="link-btn" data-i18n="handoffCopyBriefBtn">Copy Brief</button>
+              <div class="inline-links">
+                <button id="saveBriefCardBtn" type="button" class="link-btn" data-i18n="handoffSaveVaultBtn">Save Brief as Card</button>
+                <button id="copyBriefBtn" type="button" class="link-btn" data-i18n="handoffCopyBriefBtn">Copy Brief</button>
+              </div>
             </div>
             <textarea id="handoffBriefInput" class="textarea-input brief-textarea" rows="7" placeholder="Click &quot;Capture Active Chat&quot; on ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok — or paste a chat above."></textarea>
           </div>
@@ -246,6 +250,7 @@
             <button id="testCardShieldBtn" type="button" class="link-btn" data-i18n="btnTestShield">Preview Shield</button>
           </div>
           <textarea id="cardContentField" class="textarea-input" rows="7" required></textarea>
+          <p class="meta-line" data-i18n="cardVarsHint">Tip: Use {{date}} or {{Client}} for dynamic placeholders.</p>
           <p id="cardTokensHint" class="meta-line"></p>
           <p id="cardShieldPreview" class="shield-inline-note" hidden></p>
         </div>
@@ -297,6 +302,24 @@
         <button id="confirmDeleteBtn" type="button" class="btn btn-danger" data-i18n="btnDelete">Delete</button>
       </div>
     </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG: DYNAMIC CARD VARIABLES -->
+  <dialog id="varsDialog" class="modal-dialog">
+    <form id="varsForm" class="modal-form" method="dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" data-i18n="varsDialogTitle">Fill Card Variables</h3>
+        <button type="button" class="icon-close-btn" data-close-dialog="varsDialog" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="card-subcopy" data-i18n="varsDialogHint">Customize dynamic placeholders before inserting (or insert as-is).</p>
+        <div id="varsFieldsContainer" class="stack-actions"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="skipVarsBtn" type="button" class="btn btn-secondary" data-i18n="btnSkipVars">Insert As-Is</button>
+        <button type="submit" class="btn btn-primary" data-i18n="btnInsertNow">Insert Now</button>
+      </div>
+    </form>
   </dialog>
 
   <!-- NATIVE DIALOG: UPGRADE TO PRO -->

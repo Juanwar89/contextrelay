@@ -155,8 +155,8 @@ export function createStarterSeed(lang = 'en') {
       pinned: false,
       usageCount: 0,
       content: isEs
-        ? '## Contexto del Proyecto\n- Objetivo: [Describe en 1 línea qué resuelve tu proyecto]\n- Restricciones clave: 100% local, rápido y mantenible.\n- Decisiones tomadas: Priorizar simplicidad sobre sobre-ingeniería.\n- Estado actual: [Qué estás construyendo hoy]'
-        : '## Project Context\n- Goal: [Describe in 1 line what your project solves]\n- Key Constraints: fast, maintainable, minimal external dependencies.\n- Decisions Made: Favor clarity and verified edge cases over premature abstraction.\n- Current Milestone: [What you are building right now]',
+        ? '## Contexto del Proyecto ({{date}})\n- Objetivo: {{Objetivo}}\n- Restricciones clave: 100% local, rápido y mantenible.\n- Decisiones tomadas: Priorizar simplicidad sobre sobre-ingeniería.'
+        : '## Project Context ({{date}})\n- Goal: {{Goal}}\n- Key Constraints: fast, maintainable, minimal external dependencies.\n- Decisions Made: Favor clarity and verified edge cases over premature abstraction.',
       createdAt: now + 1,
       updatedAt: now + 1
     },

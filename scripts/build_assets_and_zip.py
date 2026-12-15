@@ -342,7 +342,7 @@ def compose_small_promo(out_path: Path, icon_img: Image.Image) -> None:
 
     draw_wrapped_text(
         draw,
-        "Nested AI Context Vault & 1-Click Cross-AI Chat Handoff with Local Secret Shield.",
+        "Nested AI Context Vault, 1-Click Chat to Markdown (.md) & Cross-AI Handoff.",
         28,
         122,
         f_sub,
@@ -369,9 +369,9 @@ def build_store_assets(chrome_exe: str) -> None:
             out_path=STORE_DIR / "screenshot_1_vault_1280x800.png",
             eyebrow="NESTED CONTEXT VAULT",
             headline="Stop re-explaining your projects to every AI.",
-            subcopy="Organize reusable briefs, tech stacks, and coding rules into nested folders — and insert any card with 1 click or /.",
+            subcopy="Organize reusable briefs, tech stacks, and dynamic {{variables}} into nested folders — insert in 1 click or type /.",
             bullets=[
-                "Nested folders up to 3 levels deep — zero flat clutter",
+                "Nested folders up to 3 levels deep + dynamic {{variables}}",
                 "Instant / slash command & Alt+I picker inside AI chats",
                 "Right-click any web text to clip into your vault locally",
             ],
@@ -382,13 +382,13 @@ def build_store_assets(chrome_exe: str) -> None:
         compose_cws_screenshot(
             panel_path=renders["handoff"],
             out_path=STORE_DIR / "screenshot_2_handoff_1280x800.png",
-            eyebrow="1-CLICK CROSS-AI HANDOFF",
-            headline="Hit a rate limit? Move your active chat in 1 click.",
-            subcopy="Capture your live conversation locally, pack the goal and recent turns, and auto-fill any destination AI tab.",
+            eyebrow="CHAT TO MARKDOWN & HANDOFF",
+            headline="Export chats to .md or switch AIs in 1 click.",
+            subcopy="Download Obsidian-ready Markdown (.md) from any of the 6 AIs, or transfer live threads when you hit a usage limit.",
             bullets=[
-                "Built-in Local Secret Shield scrubs API keys, JWTs & emails",
-                "Keep 4, 6, 10, or All recent turns with token estimate",
-                "Pre-fills target chat box so you review before sending",
+                "1-click Chat to Markdown (.md) with YAML frontmatter",
+                "Local Secret Shield scrubs API keys, JWTs, cards & emails",
+                "Auto-fills target AI chat box so you review before sending",
             ],
             accent_chip="Zero external servers · Runs 100% on-device in Chrome",
             icon_img=icon_master,

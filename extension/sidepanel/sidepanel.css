@@ -539,6 +539,29 @@ body {
   padding: 0 5px;
 }
 
+.vars-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  border-radius: 5px;
+  padding: 0 5px;
+}
+
+.handoff-capture-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 8px;
+}
+
+.inline-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .folder-chip {
   font-size: 11px;
   color: var(--ink-muted);

@@ -4,6 +4,7 @@
  */
 
 import { detectPlatformFromUrl, getPlatformById } from '../lib/platforms.js';
+import { formatChatAsMarkdown } from '../lib/handoff.js';
 import {
   clearPendingHandoff,
   consumeHandoffQuota,
@@ -11,6 +12,7 @@ import {
   getFolderPath,
   getPendingHandoff,
   incrementCardUsage,
+  isProVault,
   loadVault,
   setPendingHandoff,
   upsertCard
@@ -210,6 +212,27 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         case 'CR_CLEAR_PENDING_HANDOFF': {
           await clearPendingHandoff();
           sendResponse({ ok: true });
+          return;
+        }
+
+        case 'CR_FORMAT_CHAT_MD': {
+          const vault = await loadVault();
+          const lang = resolveLang(vault.settings.lang);
+          const customTerms = isProVault(vault) ? vault.settings.customScrubTerms : [];
+          const result = formatChatAsMarkdown({
+            platformName: String(message.platformName || 'AI Assistant'),
+            title: String(message.title || ''),
+            sourceUrl: String(message.sourceUrl || ''),
+            turns: Array.isArray(message.turns) ? message.turns : [],
+            scrubSecrets: vault.settings.scrubSecretsByDefault !== false,
+            customScrubTerms: customTerms,
+            lang
+          });
+          sendResponse({
+            ok: result.turnCount > 0,
+            ...result,
+            lang
+          });
           return;
         }
 

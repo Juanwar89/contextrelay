@@ -424,6 +424,25 @@
       font-weight: 700;
       color: #0F172A;
     }
+    .cr-picker-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cr-picker-md-btn {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1D4ED8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .cr-picker-md-btn:hover {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+    }
     .cr-picker-close {
       border: none;
       background: transparent;
@@ -572,12 +591,20 @@
   const pickerTitle = document.createElement('span');
   pickerTitle.className = 'cr-picker-title';
   pickerTitle.textContent = 'ContextRelay · Quick Insert';
+  const pickerHeadActions = document.createElement('div');
+  pickerHeadActions.className = 'cr-picker-head-actions';
+  const pickerMdBtn = document.createElement('button');
+  pickerMdBtn.type = 'button';
+  pickerMdBtn.className = 'cr-picker-md-btn';
+  pickerMdBtn.textContent = '↓ .md';
+  pickerMdBtn.title = 'Export active chat as Markdown (.md)';
   const pickerClose = document.createElement('button');
   pickerClose.type = 'button';
   pickerClose.className = 'cr-picker-close';
   pickerClose.textContent = '×';
   pickerClose.setAttribute('aria-label', 'Close');
-  pickerHead.append(pickerTitle, pickerClose);
+  pickerHeadActions.append(pickerMdBtn, pickerClose);
+  pickerHead.append(pickerTitle, pickerHeadActions);
 
   const pickerSearchWrap = document.createElement('div');
   pickerSearchWrap.className = 'cr-picker-search-wrap';
@@ -724,13 +751,75 @@
     });
   }
 
+  function resolveInlineBuiltins(rawContent) {
+    const now = new Date();
+    const isoDate = now.toISOString().slice(0, 10);
+    const shortTime = now.toTimeString().slice(0, 5);
+    return String(rawContent || '').replace(/\{\{\s*(date|time|datetime)\s*\}\}/gi, (_m, key) => {
+      const k = key.toLowerCase();
+      if (k === 'date') {
+        return isoDate;
+      }
+      if (k === 'time') {
+        return shortTime;
+      }
+      return `${isoDate} ${shortTime}`;
+    });
+  }
+
+  function downloadMarkdownInPage(filename, content) {
+    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function exportCurrentChatAsMarkdown() {
+    closePicker();
+    const extracted = extractActiveConversation();
+    if (!extracted.turns || extracted.turns.length === 0) {
+      showToast(
+        state.lang === 'es'
+          ? 'No hay mensajes visibles para exportar todavía.'
+          : 'No visible chat messages to export yet.',
+        { variant: 'warning' }
+      );
+      return;
+    }
+    try {
+      const response = await chrome.runtime.sendMessage({
+        type: 'CR_FORMAT_CHAT_MD',
+        platformName: extracted.platformName,
+        title: extracted.title,
+        sourceUrl: window.location.href,
+        turns: extracted.turns
+      });
+      if (response?.ok && response.markdown) {
+        downloadMarkdownInPage(response.filename, response.markdown);
+        showToast(
+          state.lang === 'es'
+            ? `Exportados ${response.turnCount} mensajes a ${response.filename}`
+            : `Exported ${response.turnCount} messages to ${response.filename}`
+        );
+      }
+    } catch {
+      showToast('Export failed — try from the ContextRelay Side Panel.', { variant: 'warning' });
+    }
+  }
+
   async function selectCardFromPicker(card) {
     if (!card) {
       return;
     }
     const replaceSlashToken = state.pickerMode === 'slash';
     closePicker();
-    const ok = injectTextIntoComposer(card.content, { replaceSlashToken });
+    const resolvedText = resolveInlineBuiltins(card.content);
+    const ok = injectTextIntoComposer(resolvedText, { replaceSlashToken });
     if (ok) {
       showToast(
         state.lang === 'es'
@@ -785,6 +874,7 @@
     }
   });
 
+  pickerMdBtn.addEventListener('click', () => exportCurrentChatAsMarkdown());
   pickerClose.addEventListener('click', () => closePicker());
 
   pickerSearch.addEventListener('input', () => {

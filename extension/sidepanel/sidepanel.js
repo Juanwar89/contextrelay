@@ -5,7 +5,14 @@
 
 import { AI_PLATFORMS, detectPlatformFromUrl } from '../lib/platforms.js';
 import { formatRedactionSummary, redactSecrets } from '../lib/redactor.js';
-import { buildHandoffBrief, estimateTokens, parseManualTranscript } from '../lib/handoff.js';
+import {
+  buildHandoffBrief,
+  estimateTokens,
+  extractTemplateVariables,
+  formatChatAsMarkdown,
+  parseManualTranscript,
+  resolveTemplateVariables
+} from '../lib/handoff.js';
 import { resolveLang, t } from '../lib/i18n.js';
 import {
   FREE_LIMITS,
@@ -44,6 +51,7 @@ const uiState = {
   capturedTurns: [],
   turnsToKeep: 6,
   pendingDelete: null,
+  pendingVarAction: null,
   toastTimer: null
 };
 
@@ -69,6 +77,7 @@ const els = {
   usageSummary: document.getElementById('usageSummary'),
   // Handoff
   captureChatBtn: document.getElementById('captureChatBtn'),
+  exportChatMdBtn: document.getElementById('exportChatMdBtn'),
   captureMetaText: document.getElementById('captureMetaText'),
   manualTranscriptInput: document.getElementById('manualTranscriptInput'),
   buildManualBtn: document.getElementById('buildManualBtn'),
@@ -76,6 +85,7 @@ const els = {
   shieldStatusPill: document.getElementById('shieldStatusPill'),
   turnsSegmented: document.getElementById('turnsSegmented'),
   handoffBriefInput: document.getElementById('handoffBriefInput'),
+  saveBriefCardBtn: document.getElementById('saveBriefCardBtn'),
   copyBriefBtn: document.getElementById('copyBriefBtn'),
   handoffQuotaLabel: document.getElementById('handoffQuotaLabel'),
   targetAiGrid: document.getElementById('targetAiGrid'),
@@ -121,7 +131,11 @@ const els = {
   upgradeDialog: document.getElementById('upgradeDialog'),
   upgradeReasonNote: document.getElementById('upgradeReasonNote'),
   upgradeCheckoutLink: document.getElementById('upgradeCheckoutLink'),
-  openLicenseEntryBtn: document.getElementById('openLicenseEntryBtn')
+  openLicenseEntryBtn: document.getElementById('openLicenseEntryBtn'),
+  varsDialog: document.getElementById('varsDialog'),
+  varsForm: document.getElementById('varsForm'),
+  varsFieldsContainer: document.getElementById('varsFieldsContainer'),
+  skipVarsBtn: document.getElementById('skipVarsBtn')
 };
 
 function hasChromeTabs() {
@@ -419,7 +433,16 @@ function renderCardsList() {
       const folderChip = document.createElement('span');
       folderChip.className = 'folder-chip';
       folderChip.textContent = getFolderPath(vault.folders, card.folderId, t('uncategorized', lang));
-      metaRow.append(slugChip, folderChip);
+      metaRow.append(slugChip);
+
+      const customVars = extractTemplateVariables(card.content);
+      if (customVars.length > 0) {
+        const varsChip = document.createElement('span');
+        varsChip.className = 'vars-chip';
+        varsChip.textContent = `{{${customVars.length}}}`;
+        metaRow.appendChild(varsChip);
+      }
+      metaRow.appendChild(folderChip);
       titleWrap.append(titleEl, metaRow);
 
       const pinBtn = document.createElement('button');
@@ -477,15 +500,20 @@ function renderCardsList() {
   });
 }
 
-async function handleInsertCard(card) {
-  await refreshActiveTabStatus();
+async function executeResolvedCardAction(card, resolvedText, mode = 'insert') {
   const lang = uiState.lang;
+  if (mode === 'copy') {
+    await copyToClipboard(resolvedText);
+    showToast(t('toastCopied', lang, { title: card.title }), 'success');
+    return;
+  }
 
+  await refreshActiveTabStatus();
   if (uiState.activePlatform && uiState.activeTabId && hasChromeTabs()) {
     try {
       const response = await chrome.tabs.sendMessage(uiState.activeTabId, {
         type: 'CR_INJECT_TEXT',
-        text: card.content,
+        text: resolvedText,
         title: card.title
       });
       if (response?.ok) {
@@ -501,13 +529,50 @@ async function handleInsertCard(card) {
     }
   }
 
-  await copyToClipboard(card.content);
+  await copyToClipboard(resolvedText);
   showToast(t('toastOpenAiFirst', lang), 'info', 4500);
 }
 
+function promptCardVariablesIfNeeded(card, mode = 'insert') {
+  const customVars = extractTemplateVariables(card.content);
+  if (customVars.length === 0) {
+    const resolved = resolveTemplateVariables(card.content, {});
+    executeResolvedCardAction(card, resolved, mode);
+    return;
+  }
+
+  uiState.pendingVarAction = { card, mode, customVars };
+  els.varsFieldsContainer.textContent = '';
+
+  customVars.forEach((varName, index) => {
+    const group = document.createElement('div');
+    group.className = 'field-group';
+    const label = document.createElement('label');
+    label.className = 'field-mini-label';
+    const fieldId = `crVarField_${index}`;
+    label.setAttribute('for', fieldId);
+    label.textContent = `{{${varName}}}`;
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.id = fieldId;
+    input.className = 'text-input';
+    input.dataset.varName = varName;
+    input.placeholder = varName;
+    group.append(label, input);
+    els.varsFieldsContainer.appendChild(group);
+  });
+
+  els.varsDialog.showModal();
+  els.varsFieldsContainer.querySelector('input')?.focus();
+}
+
+async function handleInsertCard(card) {
+  promptCardVariablesIfNeeded(card, 'insert');
+}
+
 async function handleCopyCard(card) {
-  await copyToClipboard(card.content);
-  showToast(t('toastCopied', uiState.lang, { title: card.title }), 'success');
+  promptCardVariablesIfNeeded(card, 'copy');
 }
 
 async function handleTogglePin(cardId) {
@@ -641,6 +706,68 @@ async function handleCaptureActiveChat() {
     els.captureChatBtn.disabled = false;
     els.captureChatBtn.textContent = t('handoffCaptureBtn', lang);
   }
+}
+
+async function handleExportActiveChatMd() {
+  const lang = uiState.lang;
+  if (uiState.capturedTurns.length === 0) {
+    if (els.manualTranscriptInput.value.trim()) {
+      await handleBuildManualBrief();
+    } else {
+      await handleCaptureActiveChat();
+    }
+  }
+
+  if (uiState.capturedTurns.length === 0) {
+    return;
+  }
+
+  const customTerms = isProVault(uiState.vault) ? uiState.vault.settings.customScrubTerms : [];
+  const exported = formatChatAsMarkdown({
+    platformName: uiState.capturedSourceName || uiState.activePlatform?.name || 'AI Assistant',
+    title: uiState.capturedTitle,
+    turns: uiState.capturedTurns,
+    scrubSecrets: els.handoffShieldToggle.checked,
+    customScrubTerms: customTerms,
+    lang
+  });
+
+  if (exported.turnCount > 0) {
+    downloadTextFile(exported.filename, exported.markdown, 'text/markdown;charset=utf-8');
+    showToast(
+      t('toastChatExportedMd', lang, { turns: exported.turnCount, file: exported.filename }),
+      'success'
+    );
+  }
+}
+
+async function handleSaveBriefAsCard() {
+  const lang = uiState.lang;
+  const brief = els.handoffBriefInput.value.trim();
+  if (!brief) {
+    showToast(t('handoffNoTurns', lang), 'warning');
+    return;
+  }
+  const isoDate = new Date().toISOString().slice(0, 10);
+  const titleBase = uiState.capturedTitle || `${uiState.capturedSourceName} Handoff (${isoDate})`;
+  const res = await upsertCard({
+    title: titleBase.slice(0, 88),
+    content: brief,
+    folderId: uiState.vault.folders[0]?.id || null,
+    tags: ['handoff']
+  });
+  if (!res.ok) {
+    if (res.error === 'QUOTA_CARDS') {
+      openUpgradeDialog(t('toastQuotaCards', lang));
+    }
+    return;
+  }
+  uiState.vault = res.vault;
+  renderFolderTree();
+  renderCardsList();
+  renderTierAndUsage();
+  showToast(t('toastBriefSavedCard', lang), 'success');
+  await notifyContentScriptsSettingsUpdated();
 }
 
 async function handleBuildManualBrief() {
@@ -1008,7 +1135,37 @@ function bindEvents() {
 
   // Handoff events
   els.captureChatBtn.addEventListener('click', handleCaptureActiveChat);
+  els.exportChatMdBtn.addEventListener('click', handleExportActiveChatMd);
   els.buildManualBtn.addEventListener('click', handleBuildManualBrief);
+  els.saveBriefCardBtn.addEventListener('click', handleSaveBriefAsCard);
+
+  // Dynamic card variables dialog events
+  els.varsForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const pending = uiState.pendingVarAction;
+    if (!pending) {
+      els.varsDialog.close();
+      return;
+    }
+    const values = {};
+    for (const input of els.varsFieldsContainer.querySelectorAll('input[data-var-name]')) {
+      values[input.dataset.varName] = input.value.trim();
+    }
+    const resolved = resolveTemplateVariables(pending.card.content, values);
+    uiState.pendingVarAction = null;
+    els.varsDialog.close();
+    await executeResolvedCardAction(pending.card, resolved, pending.mode);
+  });
+
+  els.skipVarsBtn.addEventListener('click', async () => {
+    const pending = uiState.pendingVarAction;
+    uiState.pendingVarAction = null;
+    els.varsDialog.close();
+    if (pending) {
+      const resolved = resolveTemplateVariables(pending.card.content, {});
+      await executeResolvedCardAction(pending.card, resolved, pending.mode);
+    }
+  });
   els.handoffShieldToggle.addEventListener('change', rebuildHandoffPreview);
   els.handoffBriefInput.addEventListener('input', () => {
     if (uiState.capturedTurns.length === 0) {

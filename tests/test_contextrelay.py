@@ -203,9 +203,12 @@ class TestContextRelayHeadlessChromeE2E(unittest.TestCase):
         self.assertIn("Current Project", vault_dom)
         self.assertIn("My Role &amp; Tech Stack", vault_dom)
         self.assertIn("/my-role", vault_dom)
+        self.assertIn("{{1}}", vault_dom)
         self.assertIn("3/10 cards", vault_dom)
 
         handoff_dom = self.dump_dom("extension/sidepanel/sidepanel.html?tab=handoff")
+        self.assertIn("Export Chat (.md)", handoff_dom)
+        self.assertIn("Save Brief as Card", handoff_dom)
         for ai in ("ChatGPT", "Claude", "Gemini", "Perplexity", "DeepSeek", "Grok"):
             self.assertIn(ai, handoff_dom)
 
@@ -226,7 +229,12 @@ class TestContextRelayHeadlessChromeE2E(unittest.TestCase):
 """
         harness_js = """
 import { redactSecrets } from './extension/lib/redactor.js';
-import { buildHandoffBrief } from './extension/lib/handoff.js';
+import {
+  buildHandoffBrief,
+  extractTemplateVariables,
+  formatChatAsMarkdown,
+  resolveTemplateVariables
+} from './extension/lib/handoff.js';
 import { detectPlatformFromUrl } from './extension/lib/platforms.js';
 import {
   activateLicenseKey,
@@ -274,6 +282,31 @@ async function run() {
   });
   results.briefHasGoal = brief.brief.includes('Original Goal');
   results.briefScrubbed = !brief.brief.includes(fakeOpenAiKey) && brief.redaction.totalRedacted === 1;
+
+  // Multi-AI Chat to Markdown (.md) export with YAML frontmatter & Secret Shield
+  const chatMd = formatChatAsMarkdown({
+    platformName: 'Claude',
+    title: 'Database Migration Plan',
+    turns: [
+      { role: 'user', content: `Connect with ${fakeOpenAiKey}` },
+      { role: 'assistant', content: '```sql\\nSELECT 1;\\n```' }
+    ],
+    scrubSecrets: true
+  });
+  results.chatMdFrontmatter = chatMd.markdown.startsWith('---\\ntitle: "Database Migration Plan"')
+    && chatMd.markdown.includes('source: "Claude"')
+    && !chatMd.markdown.includes(fakeOpenAiKey)
+    && chatMd.filename.startsWith('claude-database-migration-plan-');
+
+  // Dynamic {{variables}} extraction & substitution
+  const tpl = 'Date: {{date}} | Client: {{Client Name}} | Goal: {{Goal}} | Repeat: {{client name}}';
+  const vars = extractTemplateVariables(tpl);
+  const resolvedTpl = resolveTemplateVariables(tpl, { 'Client Name': 'Acme Corp', Goal: 'Ship v1' });
+  results.templateVarsOk = vars.length === 2
+    && vars[0] === 'Client Name'
+    && resolvedTpl.includes('Client: Acme Corp')
+    && resolvedTpl.includes('Repeat: Acme Corp')
+    && !resolvedTpl.includes('{{date}}');
 
   results.platformDetect = detectPlatformFromUrl('https://claude.ai/chat/123')?.id === 'claude'
     && detectPlatformFromUrl('https://example.com/') === null;

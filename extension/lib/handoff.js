@@ -1,7 +1,6 @@
 /**
- * Cross-AI Handoff Brief Builder
- * Runs 100% locally in the browser. Feature-detects Chrome's built-in Summarizer API
- * when opted in, with a deterministic, zero-cost smart context packer fallback.
+ * Cross-AI Handoff Brief Builder, Multi-AI Markdown (.md) Exporter & Smart Variables
+ * Runs 100% locally in the browser. Zero external API calls.
  */
 
 import { redactSecrets } from './redactor.js';
@@ -38,6 +37,150 @@ export function estimateTokens(text) {
     return 0;
   }
   return Math.max(1, Math.ceil(String(text).length / 4));
+}
+
+const BUILTIN_VARS = new Set(['date', 'time', 'datetime']);
+
+export function extractTemplateVariables(content) {
+  if (!content || typeof content !== 'string') {
+    return [];
+  }
+  const found = [];
+  const seen = new Set();
+  const regex = /\{\{\s*([a-zA-Z0-9_ -]{1,36})\s*\}\}/g;
+  let match = regex.exec(content);
+  while (match) {
+    const rawName = match[1].trim();
+    const key = rawName.toLowerCase();
+    if (rawName && !BUILTIN_VARS.has(key) && !seen.has(key)) {
+      seen.add(key);
+      found.push(rawName);
+    }
+    match = regex.exec(content);
+  }
+  return found;
+}
+
+export function resolveTemplateVariables(content, values = {}) {
+  if (!content || typeof content !== 'string') {
+    return '';
+  }
+  const now = new Date();
+  const isoDate = now.toISOString().slice(0, 10);
+  const shortTime = now.toTimeString().slice(0, 5);
+
+  const normalizedValues = new Map();
+  for (const [k, v] of Object.entries(values || {})) {
+    normalizedValues.set(String(k).trim().toLowerCase(), String(v ?? ''));
+  }
+
+  return content.replace(/\{\{\s*([a-zA-Z0-9_ -]{1,36})\s*\}\}/g, (full, rawName) => {
+    const key = rawName.trim().toLowerCase();
+    if (key === 'date') {
+      return isoDate;
+    }
+    if (key === 'time') {
+      return shortTime;
+    }
+    if (key === 'datetime') {
+      return `${isoDate} ${shortTime}`;
+    }
+    if (normalizedValues.has(key)) {
+      const val = normalizedValues.get(key);
+      return val.length > 0 ? val : full;
+    }
+    return full;
+  });
+}
+
+export function formatChatAsMarkdown({
+  platformName = 'AI Assistant',
+  title = '',
+  sourceUrl = '',
+  turns = [],
+  scrubSecrets = true,
+  customScrubTerms = [],
+  lang = 'en'
+}) {
+  const validTurns = (Array.isArray(turns) ? turns : [])
+    .map((t) => ({
+      role: t?.role === 'assistant' ? 'assistant' : 'user',
+      content: String(t?.content || '').trim()
+    }))
+    .filter((t) => t.content.length > 0);
+
+  if (validTurns.length === 0) {
+    return {
+      markdown: '',
+      filename: 'ai-chat.md',
+      turnCount: 0,
+      redaction: { totalRedacted: 0, counts: {} }
+    };
+  }
+
+  const isEs = lang === 'es';
+  const isoDate = new Date().toISOString().slice(0, 10);
+  const cleanTitle = (title || '').trim()
+    || clipText(validTurns[0].content.split(/\r?\n/)[0], 64)
+    || `${platformName} Chat`;
+  const safeYamlTitle = cleanTitle.replace(/"/g, '\\"');
+  const platformTag = platformName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+  const lines = [
+    '---',
+    `title: "${safeYamlTitle}"`,
+    `source: "${platformName}"`,
+    `exported_at: "${isoDate}"`,
+    `messages: ${validTurns.length}`,
+    `secret_shield: ${scrubSecrets ? 'active' : 'off'}`,
+    'tags:',
+    '  - ai-chat',
+    `  - ${platformTag || 'assistant'}`,
+    '---',
+    '',
+    `# ${cleanTitle}`,
+    ''
+  ];
+
+  if (sourceUrl && sourceUrl.startsWith('https://')) {
+    lines.push(`> **${isEs ? 'Fuente' : 'Source'}:** ${platformName} · ${isoDate}`, '');
+  } else {
+    lines.push(`> **${isEs ? 'Exportado con ContextRelay' : 'Exported via ContextRelay'}:** ${platformName} · ${isoDate}`, '');
+  }
+
+  validTurns.forEach((turn, idx) => {
+    const speaker = turn.role === 'user'
+      ? (isEs ? 'Usuario' : 'User')
+      : platformName;
+    lines.push(`## ${idx + 1}. ${speaker}`, '', turn.content, '');
+  });
+
+  let markdown = lines.join('\n');
+  let redaction = { totalRedacted: 0, counts: {} };
+
+  if (scrubSecrets) {
+    const scrubbed = redactSecrets(markdown, customScrubTerms);
+    markdown = scrubbed.text;
+    redaction = {
+      totalRedacted: scrubbed.totalRedacted,
+      counts: scrubbed.counts
+    };
+  }
+
+  const fileSlug = cleanTitle
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 42) || 'chat';
+
+  return {
+    markdown,
+    filename: `${platformTag || 'ai'}-${fileSlug}-${isoDate}.md`,
+    turnCount: validTurns.length,
+    redaction
+  };
 }
 
 export function parseManualTranscript(rawText) {
