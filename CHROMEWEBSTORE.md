@@ -33,7 +33,7 @@ KEY FEATURES
 • Right-click highlighted text on any web page to clip notes into your local vault.
 
 2. One-Click Chat Export to Markdown (.md)
-• Save your active AI conversation as a structured Markdown (.md) file with YAML frontmatter and preserved code blocks — ready for Obsidian, Notion, or local documentation.
+• Save your active AI conversation as a structured Markdown (.md) file with YAML frontmatter and preserved code blocks — ready for Markdown note-taking apps, personal knowledge bases, or local documentation.
 • Works directly from the Side Panel or the in-chat quick menu.
 
 3. Local Cross-AI Chat Handoff & Secret Shield
@@ -42,13 +42,7 @@ KEY FEATURES
 • Built-in Local Secret Shield automatically masks API keys, JWTs, auth tokens, private keys, emails, payment cards, and tax IDs on your device before exporting or transferring.
 
 COMPATIBILITY
-Works exclusively on six supported AI web apps:
-• chatgpt.com
-• claude.ai
-• gemini.google.com
-• perplexity.ai
-• chat.deepseek.com
-• grok.com
+• Runs exclusively on six major browser-based AI chat web apps (visible in the extension's site access permissions and homepage) and never activates on banking, email, shopping, or general websites.
 
 100% LOCAL & PRIVATE
 • No account required, no cloud database, no analytics, and no external servers.
