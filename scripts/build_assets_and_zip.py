@@ -23,7 +23,7 @@ EXT_DIR = ROOT / "extension"
 ICONS_DIR = EXT_DIR / "icons"
 STORE_DIR = ROOT / "store_assets"
 DIST_DIR = ROOT / "dist"
-ZIP_PATH = DIST_DIR / "contextrelay-v1.0.0.zip"
+ZIP_PATH = DIST_DIR / "contextrelay-v1.0.1.zip"
 
 
 def find_chrome() -> str:
@@ -352,7 +352,7 @@ def compose_small_promo(out_path: Path, icon_img: Image.Image) -> None:
     )
 
     draw.rounded_rectangle([28, 214, 412, 252], radius=10, fill=(15, 23, 42, 255))
-    draw.text((40, 225), "ChatGPT · Claude · Gemini · Perplexity · DeepSeek · Grok", font=f_ais, fill=(255, 255, 255, 255))
+    draw.text((48, 225), "Nested Folders · .md Export · Local Secret Shield", font=f_ais, fill=(255, 255, 255, 255))
 
     canvas.convert("RGB").save(out_path, format="PNG")
 
@@ -375,7 +375,7 @@ def build_store_assets(chrome_exe: str) -> None:
                 "Instant / slash command & Alt+I picker inside AI chats",
                 "Right-click any web text to clip into your vault locally",
             ],
-            accent_chip="Works on ChatGPT · Claude · Gemini · Perplexity · DeepSeek · Grok",
+            accent_chip="100% Local · Supports 6 leading AI web apps · Zero Cloud",
             icon_img=icon_master,
         )
 

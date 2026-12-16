@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EXT_DIR = ROOT / "extension"
 DOCS_DIR = ROOT / "docs"
 STORE_DIR = ROOT / "store_assets"
-ZIP_PATH = ROOT / "dist" / "contextrelay-v1.0.0.zip"
+ZIP_PATH = ROOT / "dist" / "contextrelay-v1.0.1.zip"
 
 
 def find_chrome() -> str | None:
@@ -55,9 +55,11 @@ class TestContextRelayStaticAndSecurity(unittest.TestCase):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
         self.assertEqual(manifest["manifest_version"], 3)
-        self.assertEqual(manifest["version"], "1.0.0")
+        self.assertEqual(manifest["version"], "1.0.1")
         self.assertLessEqual(len(manifest["name"]), 75)
         self.assertLessEqual(len(manifest["description"]), 132)
+        # Prevent CWS Yellow Argon keyword-spam rejections
+        self.assertNotIn("DeepSeek", manifest["description"])
 
         # Side panel rules: no default_popup, valid default_path
         self.assertNotIn("default_popup", manifest.get("action", {}))
@@ -144,6 +146,8 @@ class TestContextRelayStaticAndSecurity(unittest.TestCase):
         listing_section = cws_md.split("## 2. Official URLs")[0]
         for jargon in ("MutationObserver", "Shadow DOM", "service worker", "chrome.storage"):
             self.assertNotIn(jargon, listing_section, f"Avoid internal jargon '{jargon}' in user-facing store copy")
+        # Prevent CWS Yellow Argon repeated comma-separated brand list
+        self.assertNotIn("ChatGPT, Claude, Gemini", listing_section)
 
         privacy_html = (DOCS_DIR / "privacy.html").read_text(encoding="utf-8")
         self.assertIn("does not collect", privacy_html)
