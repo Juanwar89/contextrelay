@@ -4,6 +4,7 @@
 
 Carry reusable project briefs, coding rules, and active conversations across **ChatGPT, Claude, Gemini, Perplexity, DeepSeek, and Grok** — without cloud lock-in, external proxy servers, or `$180/year` subscriptions.
 
+- **Chrome Web Store (Live):** https://chromewebstore.google.com/detail/mpchooddoocpkjlkbaelbnlphbkjjlle
 - **Homepage:** https://juanwar89.github.io/contextrelay/
 - **Privacy Policy:** https://juanwar89.github.io/contextrelay/privacy.html
 
