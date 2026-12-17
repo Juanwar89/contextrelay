@@ -1,8 +1,8 @@
-# ContextRelay — Chrome Web Store Listing Package (v1.0.1)
+# ContextRelay — Chrome Web Store Listing Package (v1.0.2)
 
 > Ready-to-paste submission guide for the Chrome Web Store Developer Dashboard.
 > Item ID: `mpchooddoocpkjlkbaelbnlphbkjjlle`
-> Package ZIP: `dist/contextrelay-v1.0.1.zip`
+> Package ZIP: `dist/contextrelay-v1.0.2.zip`
 
 ---
 
@@ -106,5 +106,6 @@ ContextRelay lets users organize reusable AI context cards in local nested folde
 
 ## 5. Version History
 
+- **v1.0.2 (2026-12-17):** Connected direct ContextRelay Pro ($19 lifetime) checkout URL (`https://ko-fi.com/s/9e323f8d7e`).
 - **v1.0.1 (2026-12-15):** Cleaned store metadata and manifest description to remove repeated brand keyword lists (resolves CWS `Yellow Argon` notice).
 - **v1.0.0 (2026-12-15):** Initial release.

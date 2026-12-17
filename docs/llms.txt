@@ -1,4 +1,4 @@
-# ContextRelay (v1.0.1)
+# ContextRelay (v1.0.2)
 > 100% Local Chrome MV3 Extension: Hierarchical AI Context Vault, Obsidian `.md` Export & 1-Click Cross-AI Chat Handoff for ChatGPT, Claude, Gemini, Perplexity, DeepSeek & Grok.
 
 ## Key Capabilities
@@ -13,7 +13,7 @@
 - Homepage & Live Secret Shield Demo: https://juanwar89.github.io/contextrelay/
 - Privacy Policy: https://juanwar89.github.io/contextrelay/privacy.html
 - Repository: https://github.com/Juanwar89/contextrelay
-- Early-Bird Pro ($19 one-time offline license key): https://ko-fi.com/juanwar89/shop
+- Early-Bird Pro ($19 one-time offline license key): https://ko-fi.com/s/9e323f8d7e
 - Companion Tools by @Juanwar89: ThreadDock (AI Chat TOC & Obsidian Export) https://juanwar89.github.io/threaddock/ · TabLens MCP (Logged-in Chrome Bridge for Coding Agents) https://juanwar89.github.io/tablens-mcp/ · Custom MV3 Builds https://juanwar89.github.io/
 
 ## Honest Limitations

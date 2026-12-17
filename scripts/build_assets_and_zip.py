@@ -23,7 +23,7 @@ EXT_DIR = ROOT / "extension"
 ICONS_DIR = EXT_DIR / "icons"
 STORE_DIR = ROOT / "store_assets"
 DIST_DIR = ROOT / "dist"
-ZIP_PATH = DIST_DIR / "contextrelay-v1.0.1.zip"
+ZIP_PATH = DIST_DIR / "contextrelay-v1.0.2.zip"
 
 
 def find_chrome() -> str:

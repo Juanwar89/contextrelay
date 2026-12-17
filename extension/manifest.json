@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ContextRelay — Local AI Context Vault & Chat Exporter",
   "short_name": "ContextRelay",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Save reusable AI context in nested folders, export chats to Markdown (.md), and transfer conversations locally.",
   "permissions": [
     "sidePanel",

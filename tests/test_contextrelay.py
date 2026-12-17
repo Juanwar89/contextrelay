@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EXT_DIR = ROOT / "extension"
 DOCS_DIR = ROOT / "docs"
 STORE_DIR = ROOT / "store_assets"
-ZIP_PATH = ROOT / "dist" / "contextrelay-v1.0.1.zip"
+ZIP_PATH = ROOT / "dist" / "contextrelay-v1.0.2.zip"
 
 
 def find_chrome() -> str | None:
@@ -55,7 +55,7 @@ class TestContextRelayStaticAndSecurity(unittest.TestCase):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
         self.assertEqual(manifest["manifest_version"], 3)
-        self.assertEqual(manifest["version"], "1.0.1")
+        self.assertEqual(manifest["version"], "1.0.2")
         self.assertLessEqual(len(manifest["name"]), 75)
         self.assertLessEqual(len(manifest["description"]), 132)
         # Prevent CWS Yellow Argon keyword-spam rejections

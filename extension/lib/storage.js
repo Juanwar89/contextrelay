@@ -8,7 +8,7 @@ import { detectBrowserLang } from './i18n.js';
 
 export const VAULT_STORAGE_KEY = 'cr_vault_v1';
 export const PENDING_HANDOFF_KEY = 'cr_pending_handoff_v1';
-export const PRO_CHECKOUT_URL = 'https://ko-fi.com/juanwar89/shop';
+export const PRO_CHECKOUT_URL = 'https://ko-fi.com/s/9e323f8d7e';
 
 export const FREE_LIMITS = Object.freeze({
   maxFolders: 3,
