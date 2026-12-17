@@ -1,14 +1,22 @@
-# ContextRelay
-> 100% Local Chrome MV3 Extension: Hierarchical AI Context Vault & 1-Click Cross-AI Chat Handoff for ChatGPT, Claude, Gemini, Perplexity, DeepSeek & Grok.
+# ContextRelay (v1.0.1)
+> 100% Local Chrome MV3 Extension: Hierarchical AI Context Vault, Obsidian `.md` Export & 1-Click Cross-AI Chat Handoff for ChatGPT, Claude, Gemini, Perplexity, DeepSeek & Grok.
 
 ## Key Capabilities
-- Nested Folder Context Vault (`Folders -> Subfolders -> Context Cards`) stored strictly in `chrome.storage.local`
+- Nested Folder Context Vault (`Folders -> Subfolders -> Context Cards`) up to 3 levels deep with `{{variable}}` placeholders, stored strictly in `chrome.storage.local`
 - 1-Click Side Panel insertion and inline `/` slash command picker (`Alt+I`) across all 6 AI web apps
 - 1-Click Cross-AI Chat Handoff: capture active conversation locally, compress into a structured continuation brief, and pre-fill any destination AI tab
-- Built-in Local Secret Shield: scrubs API keys, JWTs, private keys, emails, Luhn-verified credit cards, tax IDs, and custom client terms locally before transfer
-- Zero cloud sync, zero external network requests, zero analytics, Obsidian-compatible `.md` export
+- Built-in Local Secret Shield: scrubs API keys, JWTs, private keys, emails, Luhn-verified credit cards, and tax IDs locally before transfer (plus custom client/company rules in Early-Bird Pro)
+- Zero cloud sync, zero external network requests, zero analytics inside the extension, Obsidian-compatible `.md` export with YAML frontmatter
 
-## Links
-- Homepage: https://juanwar89.github.io/contextrelay/
+## Links & Pricing
+- Chrome Web Store (Free): https://chromewebstore.google.com/detail/mpchooddoocpkjlkbaelbnlphbkjjlle
+- Homepage & Live Secret Shield Demo: https://juanwar89.github.io/contextrelay/
 - Privacy Policy: https://juanwar89.github.io/contextrelay/privacy.html
 - Repository: https://github.com/Juanwar89/contextrelay
+- Early-Bird Pro ($19 one-time offline license key): https://ko-fi.com/juanwar89/shop
+- Companion Tools by @Juanwar89: ThreadDock (AI Chat TOC & Obsidian Export) https://juanwar89.github.io/threaddock/ · TabLens MCP (Logged-in Chrome Bridge for Coding Agents) https://juanwar89.github.io/tablens-mcp/ · Custom MV3 Builds https://juanwar89.github.io/
+
+## Honest Limitations
+- ContextRelay runs strictly inside Chrome/Chromium Manifest V3 desktop browsers (`chrome.sidePanel` API); mobile browsers without extension side panels are unsupported.
+- Cross-AI Handoff pre-fills the target AI prompt box locally for human review and click — it does not auto-submit or bypass platform login/rate limits.
+- Free tier includes up to 3 folders, 10 context cards, and 5 Cross-AI handoffs per week; Early-Bird Pro ($19 one-time) unlocks unlimited storage/handoffs, custom Secret Shield rules, and full JSON vault backup.

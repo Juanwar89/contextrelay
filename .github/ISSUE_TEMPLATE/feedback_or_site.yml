@@ -1,0 +1,12 @@
+name: Site Adapter Issue or Feature Request
+description: Report a DOM selector change on ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok, or request a feature
+title: "[ContextRelay] "
+labels: ["triage"]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Platform & Details
+      description: Mention which AI web app and ContextRelay version you are using, and describe what broke or what would help.
+    validations:
+      required: true

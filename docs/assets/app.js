@@ -5,6 +5,7 @@
   const outputEl = document.getElementById('demoOutput');
   const badgeEl = document.getElementById('demoBadge');
   const scrubBtn = document.getElementById('demoScrubBtn');
+  const postValueBar = document.getElementById('post-value-bar');
 
   if (!inputEl || !outputEl || !badgeEl || !scrubBtn) {
     return;
@@ -17,7 +18,13 @@
     { token: '[REDACTED_ID]', regex: /\b(?:\d{3}-\d{2}-\d{4}|(?:NIT|RUT|RUC)\s*[:#-]?\s*\d{6,11}(?:-\d)?)\b/gi }
   ];
 
-  function runScrub() {
+  function revealPostValueBar() {
+    if (postValueBar) {
+      postValueBar.classList.remove('is-hidden');
+    }
+  }
+
+  function runScrub(fromUserAction) {
     let text = inputEl.value || '';
     let count = 0;
     for (const rule of RULES) {
@@ -30,9 +37,12 @@
     badgeEl.textContent = count > 0
       ? `Scrubbed ${count} secret${count === 1 ? '' : 's'} locally`
       : 'Clean · 0 secrets detected';
+    if (fromUserAction) {
+      revealPostValueBar();
+    }
   }
 
-  scrubBtn.addEventListener('click', runScrub);
-  inputEl.addEventListener('input', runScrub);
-  runScrub();
+  scrubBtn.addEventListener('click', () => runScrub(true));
+  inputEl.addEventListener('input', () => runScrub(true));
+  runScrub(false);
 })();

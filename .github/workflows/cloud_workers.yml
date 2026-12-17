@@ -1,14 +1,24 @@
-name: Cloud QA
+name: Cloud QA & 24/7 Support Workers
 
 on:
   push:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "42 13 * * *"
   workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   qa:
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    name: MV3 Integrity & Headless Chrome E2E
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,3 +34,40 @@ jobs:
 
       - name: Run ContextRelay automated QA & Headless Chrome E2E suite
         run: python -m unittest discover -s tests -v
+
+  uptime-watchdog:
+    if: github.event_name == 'schedule'
+    name: Daily Live Docs & llms.txt Uptime Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify GitHub Pages and llms.txt return HTTP 200
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          STATUS_MAIN=$(curl -s -o /dev/null -w "%{http_code}" https://juanwar89.github.io/contextrelay/)
+          STATUS_LLMS=$(curl -s -o /dev/null -w "%{http_code}" https://juanwar89.github.io/contextrelay/llms.txt)
+          echo "Main HTTP: $STATUS_MAIN | llms.txt HTTP: $STATUS_LLMS"
+          if [ "$STATUS_MAIN" != "200" ] || [ "$STATUS_LLMS" != "200" ]; then
+            gh issue create --repo "$REPO" \
+              --title "[Uptime Alert] ContextRelay Pages returned non-200 ($STATUS_MAIN / $STATUS_LLMS)" \
+              --body "Automated daily check detected non-200 HTTP response on live docs or /llms.txt."
+            exit 1
+          fi
+
+  support-triage:
+    if: >-
+      github.event_name == 'issues' &&
+      github.event.action == 'opened' &&
+      github.event.issue.user.login != 'Juanwar89' &&
+      !endsWith(github.event.issue.user.login, '[bot]')
+    name: 24/7 First-Response Issue Triage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm receipt to external user
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUM" --repo "$REPO" --body "Thanks for opening this! Confirming receipt — please mention which AI web app (ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok) and ContextRelay version you are running so we can reproduce and add a regression test."
