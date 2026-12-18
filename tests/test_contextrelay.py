@@ -223,6 +223,14 @@ class TestContextRelayHeadlessChromeE2E(unittest.TestCase):
         self.assertIn("[REDACTED_ID]", docs_dom)
         self.assertIn("Scrubbed 4 secrets locally", docs_dom)
 
+        guide_html = (ROOT / "docs" / "transfer-context-between-chatgpt-claude-gemini.html").read_text(encoding="utf-8")
+        self.assertIn("juanwar89.goatcounter.com/count", guide_html)
+        self.assertIn("google-site-verification", guide_html)
+        self.assertIn("ko-fi.com/s/9e323f8d7e", guide_html)
+        self.assertIn("mpchooddoocpkjlkbaelbnlphbkjjlle", guide_html)
+        self.assertEqual(re.findall(r"\bon[a-z]+\s*=", guide_html, re.IGNORECASE), [])
+        self.assertEqual(re.findall(r"\sstyle\s*=", guide_html, re.IGNORECASE), [])
+
     def test_core_js_modules_in_real_chrome_engine(self) -> None:
         # Write a temporary ESM test runner under ROOT and execute it inside real Headless Chrome!
         harness_html = """<!DOCTYPE html>

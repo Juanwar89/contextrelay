@@ -11,6 +11,7 @@
 ## Links & Pricing
 - Chrome Web Store (Free): https://chromewebstore.google.com/detail/mpchooddoocpkjlkbaelbnlphbkjjlle
 - Homepage & Live Secret Shield Demo: https://juanwar89.github.io/contextrelay/
+- Cross-AI Handoff Technical Guide: https://juanwar89.github.io/contextrelay/transfer-context-between-chatgpt-claude-gemini.html
 - Privacy Policy: https://juanwar89.github.io/contextrelay/privacy.html
 - Repository: https://github.com/Juanwar89/contextrelay
 - Early-Bird Pro ($19 one-time offline license key): https://ko-fi.com/s/9e323f8d7e

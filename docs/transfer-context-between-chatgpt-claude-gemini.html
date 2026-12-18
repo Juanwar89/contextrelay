@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transfer Context Between ChatGPT, Claude &amp; Gemini Without Re-Explaining | ContextRelay</title>
+  <meta name="description" content="How to carry project briefs, nested prompt cards, and active conversations across ChatGPT, Claude, Gemini, Perplexity, DeepSeek, and Grok locally without leaking API keys.">
+  <meta name="google-site-verification" content="5F8V3y8L4a7pX2qG9nM6vR1bW0tC4hK8jD2sP5zY3wQ">
+  <link rel="canonical" href="https://juanwar89.github.io/contextrelay/transfer-context-between-chatgpt-claude-gemini.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Transfer Context Between ChatGPT, Claude &amp; Gemini Without Re-Explaining">
+  <meta property="og:description" content="100% local Chrome MV3 workflow: pack an active AI thread, scrub API keys with Secret Shield, and pre-fill any destination AI tab in 1 click.">
+  <meta property="og:url" content="https://juanwar89.github.io/contextrelay/transfer-context-between-chatgpt-claude-gemini.html">
+  <meta property="og:image" content="https://juanwar89.github.io/contextrelay/assets/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/style.css">
+  <script data-goatcounter="https://juanwar89.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-badge" aria-hidden="true">CR</span>
+        <span class="brand-name">ContextRelay</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="./#demo">Live Shield Demo</a>
+        <a href="./#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/Juanwar89/contextrelay" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container legal-main">
+    <article class="legal-card">
+      <p class="eyebrow">Technical Workflow · Cross-AI Handoff</p>
+      <h1>How to Transfer Context Between ChatGPT, Claude &amp; Gemini Without Re-Explaining</h1>
+      <p class="meta">Updated December 18, 2026 · Runs 100% locally in Chrome MV3 (`v1.0.2`)</p>
+
+      <div class="callout-emerald">
+        <strong>Why AI chat windows cannot solve this alone:</strong> ChatGPT Memory, Claude Projects, and Gemini Gems lock your context inside one vendor and cannot inspect another open browser tab or scrub local `.env` secrets before pasting. ContextRelay bridges all 6 AI web apps locally inside Chrome's Side Panel.
+      </div>
+
+      <div class="guide-cta-bar">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/mpchooddoocpkjlkbaelbnlphbkjjlle" target="_blank" rel="noopener noreferrer">Add ContextRelay to Chrome (Free)</a>
+        <a class="btn btn-secondary" href="https://ko-fi.com/s/9e323f8d7e" target="_blank" rel="noopener noreferrer">Unlock Pro Lifetime ($19)</a>
+      </div>
+
+      <h2>1. The "Clipboard Bottleneck" Comparison</h2>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Workflow</th>
+            <th>Vendor Lock-In</th>
+            <th>Long-Thread Token Bloat</th>
+            <th>Secret / API Key Scrubbing</th>
+            <th>Obsidian <code>.md</code> Export</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Manual Copy-Paste</strong></td>
+            <td>None</td>
+            <td>High (raw transcript)</td>
+            <td>Manual only (high leak risk)</td>
+            <td>Broken code fences</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Projects / ChatGPT Memory / Gems</strong></td>
+            <td>Locked to 1 vendor</td>
+            <td>Siloed per platform</td>
+            <td>Cloud-stored</td>
+            <td>Raw JSON ZIP export</td>
+          </tr>
+          <tr>
+            <td><strong>ContextRelay (Local MV3)</strong></td>
+            <td>Works across 6 AIs</td>
+            <td>Structured continuation brief</td>
+            <td>Automatic local Secret Shield</td>
+            <td>1-click YAML + fenced <code>.md</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2. Move an Active Thread in 4 Steps (Zero Cloud)</h2>
+      <ol>
+        <li><strong>Install the Side Panel bridge:</strong> Add <a href="https://chromewebstore.google.com/detail/mpchooddoocpkjlkbaelbnlphbkjjlle" target="_blank" rel="noopener noreferrer">ContextRelay from Chrome Web Store</a> and open it beside ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok.</li>
+        <li><strong>Keep reusable specs in nested folders:</strong> Store architecture rules, coding standards, or client briefs once with dynamic <code>{{variables}}</code>, then recall them inside any AI prompt box by typing <code>/</code> (or <code>Alt+I</code>).</li>
+        <li><strong>Click Cross-AI Handoff when hitting a rate limit:</strong> ContextRelay reads only the active AI tab DOM locally, extracts your original goal, fenced code blocks, and recent turns into a compact continuation brief, and runs <strong>Local Secret Shield</strong> across API keys, JWTs, Bearer tokens, private keys, emails, and tax IDs.</li>
+        <li><strong>Review &amp; send in the target AI tab:</strong> ContextRelay opens your chosen destination AI and pre-fills its editor (<code>textarea</code>, ProseMirror, Quill, or Lexical) so you inspect the scrubbed brief before hitting Enter.</li>
+      </ol>
+
+      <h2>3. Free Tier vs. Early-Bird Pro ($19 One-Time)</h2>
+      <ul>
+        <li><strong>Free Forever ($0):</strong> Up to 3 nested folders, 10 Context Cards, inline <code>/</code> picker, 5 Cross-AI handoffs per week, full Local Secret Shield, and free Markdown (<code>.md</code>) export.</li>
+        <li><strong>Early-Bird Pro ($19 one-time via <a href="https://ko-fi.com/s/9e323f8d7e" target="_blank" rel="noopener noreferrer">Ko-fi</a>):</strong> Unlimited nested folders and cards, unlimited Cross-AI handoffs across all 6 AIs, custom Secret Shield redaction terms (company/client names), and full JSON vault backup/restore.</li>
+      </ul>
+
+      <h2>4. Honest Limitations &amp; Companion Tools</h2>
+      <ul>
+        <li><strong>Desktop Chromium only:</strong> Relies on Chrome's <code>chrome.sidePanel</code> MV3 API; mobile browsers without extension side panels are not supported.</li>
+        <li><strong>Human-in-the-loop by design:</strong> Handoffs pre-fill the destination prompt box for review and never auto-submit or bypass platform login/rate limits.</li>
+        <li><strong>Need batch Obsidian/PDF archiving or coding-agent tab inspection?</strong> Use <a href="https://juanwar89.github.io/threaddock/" target="_blank" rel="noopener noreferrer">ThreadDock</a> for side-docked thread navigation + PDF/Markdown archiving, or <a href="https://juanwar89.github.io/tablens-mcp/" target="_blank" rel="noopener noreferrer">TabLens MCP</a> to connect Claude Code or Cursor directly to logged-in browser tabs.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ContextRelay v1.0.2 · 100% Local Chrome Extension by <a href="https://juanwar89.github.io/" target="_blank" rel="noopener noreferrer">@Juanwar89</a></span>
+      <div class="footer-links">
+        <a href="./">Overview</a>
+        <a href="https://chromewebstore.google.com/detail/mpchooddoocpkjlkbaelbnlphbkjjlle" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+        <a href="https://ko-fi.com/s/9e323f8d7e" target="_blank" rel="noopener noreferrer">Pro ($19)</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/Juanwar89/contextrelay/issues/new/choose" target="_blank" rel="noopener noreferrer">Report Issue</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

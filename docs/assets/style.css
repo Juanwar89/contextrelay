@@ -479,6 +479,34 @@ h3 {
 .legal-card h2 { font-size: 19px; margin-top: 26px; }
 .meta { color: var(--ink-3); margin-top: 0; }
 
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+.guide-table th,
+.guide-table td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.guide-table th {
+  background: var(--bg);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.guide-cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0;
+}
+
 .callout-emerald {
   background: var(--emerald-soft);
   border: 1px solid var(--emerald-border);
