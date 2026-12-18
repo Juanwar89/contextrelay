@@ -86,7 +86,24 @@ code {
 .nav-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 18px;
+}
+
+.lang-toggle {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lang-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .nav-links a {

@@ -24,11 +24,12 @@
         <span class="brand-name">ContextRelay</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#demo">Live Shield Demo</a>
-        <a href="#pricing">Pricing</a>
-        <a href="privacy.html">Privacy</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#demo" data-i18n="navDemo">Live Shield Demo</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
         <a href="https://github.com/Juanwar89/contextrelay" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button id="langToggleBtn" type="button" class="lang-toggle" title="Switch language">ES</button>
       </nav>
     </div>
   </header>
@@ -37,25 +38,23 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Chrome MV3 Side Panel Extension · 100% Local · Zero Cloud</p>
-          <h1>Carry your context, Markdown exports &amp; active chats across every AI.</h1>
-          <p class="lead">
-            Organize reusable prompts and project briefs in <strong>nested folders</strong> with dynamic <code>{{variables}}</code>,
-            export any AI thread to <strong>Obsidian-ready Markdown (<code>.md</code>)</strong> in 1 click, and hand off live conversations across
-            <strong>ChatGPT, Claude, Gemini, Perplexity, DeepSeek, and Grok</strong> — 100% locally with Secret Shield.
+          <p class="eyebrow" data-i18n="heroEyebrow">Chrome MV3 Side Panel Extension · 100% Local · Zero Cloud</p>
+          <h1 data-i18n="heroTitle">Carry your context, Markdown exports &amp; active chats across every AI.</h1>
+          <p class="lead" data-i18n="heroLead">
+            Organize reusable prompts and project briefs in nested folders with dynamic {{variables}}, export any AI thread to Obsidian-ready Markdown (.md) in 1 click, and hand off live conversations across ChatGPT, Claude, Gemini, Perplexity, DeepSeek, and Grok — 100% locally with Secret Shield.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/mpchooddoocpkjlkbaelbnlphbkjjlle" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
-            <a class="btn btn-secondary" href="#pricing">Get Pro Lifetime ($19)</a>
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/mpchooddoocpkjlkbaelbnlphbkjjlle" target="_blank" rel="noopener noreferrer" data-i18n="ctaInstall">Add to Chrome — Free</a>
+            <a class="btn btn-secondary" href="https://ko-fi.com/s/9e323f8d7e" target="_blank" rel="noopener noreferrer" data-i18n="ctaPro">Get Pro Lifetime ($19)</a>
           </div>
           <div class="trust-strip">
-            <span>Works across 6 AI web apps</span>
+            <span data-i18n="trust1">Works across 6 AI web apps</span>
             <span>·</span>
-            <span>No account required</span>
+            <span data-i18n="trust2">No account required</span>
             <span>·</span>
-            <span>Zero network requests</span>
+            <span data-i18n="trust3">Zero network requests</span>
             <span>·</span>
-            <span>Obsidian-ready .md export</span>
+            <span data-i18n="trust4">Obsidian-ready .md export</span>
           </div>
         </div>
 
@@ -92,33 +91,33 @@
     <section id="features" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Built for Multi-AI Power Users</p>
-          <h2>Everything heavy AI users actually wish existed</h2>
+          <p class="eyebrow" data-i18n="featEyebrow">Built for Multi-AI Power Users</p>
+          <h2 data-i18n="featTitle">Everything heavy AI users actually wish existed</h2>
         </div>
         <div class="feature-grid">
           <article class="card">
-            <h3>Nested Folder Context Vault</h3>
-            <p>Stop dumping everything into one messy flat bucket. Structure client briefs, roles, and project specs into nested folders up to 3 levels deep — stored strictly in local Chrome storage.</p>
+            <h3 data-i18n="f1Title">Nested Folder Context Vault</h3>
+            <p data-i18n="f1Body">Stop dumping everything into one messy flat bucket. Structure client briefs, roles, and project specs into nested folders up to 3 levels deep — stored strictly in local Chrome storage.</p>
           </article>
           <article class="card">
-            <h3>Instant <code>/</code> Slash &amp; 1-Click Inject</h3>
-            <p>Type <code>/</code> inside ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok (or press <code>Alt+I</code>) to recall and insert any context card straight into the prompt editor.</p>
+            <h3 data-i18n="f2Title">Instant / Slash &amp; 1-Click Inject</h3>
+            <p data-i18n="f2Body">Type / inside ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok (or press Alt+I) to recall and insert any context card straight into the prompt editor.</p>
           </article>
           <article class="card">
-            <h3>1-Click Cross-AI Chat Handoff</h3>
-            <p>Hit Claude's usage cap mid-debug? Capture the active thread locally, pack the original goal and recent turns cleanly, and auto-fill the brief in any of the other 5 AIs.</p>
+            <h3 data-i18n="f3Title">1-Click Cross-AI Chat Handoff</h3>
+            <p data-i18n="f3Body">Hit Claude's usage cap mid-debug? Capture the active thread locally, pack the original goal and recent turns cleanly, and auto-fill the brief in any of the other 5 AIs.</p>
           </article>
           <article class="card">
-            <h3>Local Secret Shield</h3>
-            <p>Before handing off a chat, ContextRelay locally scrubs OpenAI/Anthropic/AWS/GitHub API keys, JWTs, private keys, emails, Luhn-verified payment cards, and tax IDs — plus your custom client terms in Pro.</p>
+            <h3 data-i18n="f4Title">Local Secret Shield</h3>
+            <p data-i18n="f4Body">Before handing off a chat, ContextRelay locally scrubs OpenAI/Anthropic/AWS/GitHub API keys, JWTs, private keys, emails, Luhn-verified payment cards, and tax IDs — plus your custom client terms in Pro.</p>
           </article>
           <article class="card">
-            <h3>Right-Click Clipping</h3>
-            <p>Highlight documentation, specs, or notes anywhere on the web, right-click "Save selection to ContextRelay Vault", and reuse them in your next AI session.</p>
+            <h3 data-i18n="f5Title">Right-Click Clipping</h3>
+            <p data-i18n="f5Body">Highlight documentation, specs, or notes anywhere on the web, right-click "Save selection to ContextRelay Vault", and reuse them in your next AI session.</p>
           </article>
           <article class="card">
-            <h3>1-Click Chat to Markdown (<code>.md</code>)</h3>
-            <p>Export any active ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok conversation into clean Markdown with YAML frontmatter and fenced code blocks — ready for Obsidian, GitHub, or Claude Projects.</p>
+            <h3 data-i18n="f6Title">1-Click Chat to Markdown (.md)</h3>
+            <p data-i18n="f6Body">Export any active ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok conversation into clean Markdown with YAML frontmatter and fenced code blocks — ready for Obsidian, GitHub, or Claude Projects.</p>
           </article>
         </div>
       </div>
@@ -127,20 +126,20 @@
     <section id="demo" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Interactive Local Verification</p>
-          <h2>Try the Local Secret Shield right in your browser</h2>
-          <p class="section-sub">Everything runs locally in JavaScript — inspect Network DevTools and verify zero requests are sent.</p>
+          <p class="eyebrow" data-i18n="demoEyebrow">Interactive Local Verification</p>
+          <h2 data-i18n="demoTitle">Try the Local Secret Shield right in your browser</h2>
+          <p class="section-sub" data-i18n="demoSub">Everything runs locally in JavaScript — inspect Network DevTools and verify zero requests are sent.</p>
         </div>
         <div class="demo-box">
           <div class="demo-col">
-            <label for="demoInput" class="demo-label">Raw AI Chat Snippet (contains test secrets)</label>
+            <label for="demoInput" class="demo-label" data-i18n="demoInputLabel">Raw AI Chat Snippet (contains test secrets)</label>
             <textarea id="demoInput" class="demo-textarea" rows="6">User: Debug our billing webhook using key sk-test-demo000011112222333344445555 and admin email ops@acme-corp.io.
 Assistant: Also rotate token tl_0000111122223333444455556666 and check NIT 900123456-7.</textarea>
-            <button id="demoScrubBtn" type="button" class="btn btn-primary">Run Local Secret Shield</button>
+            <button id="demoScrubBtn" type="button" class="btn btn-primary" data-i18n="demoBtn">Run Local Secret Shield</button>
           </div>
           <div class="demo-col">
             <div class="demo-out-head">
-              <span class="demo-label">Safe Handoff Output</span>
+              <span class="demo-label" data-i18n="demoOutputLabel">Safe Handoff Output</span>
               <span id="demoBadge" class="pill-emerald">Ready</span>
             </div>
             <pre id="demoOutput" class="demo-output"></pre>
@@ -158,36 +157,36 @@ Assistant: Also rotate token tl_0000111122223333444455556666 and check NIT 90012
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Simple, Honest Pricing</p>
-          <h2>Start free forever. Upgrade once — no $180/year cloud tax.</h2>
+          <p class="eyebrow" data-i18n="priceEyebrow">Simple, Honest Pricing</p>
+          <h2 data-i18n="priceTitle">Start free forever. Upgrade once — no $180/year cloud tax.</h2>
         </div>
         <div class="pricing-grid">
           <article class="price-card">
-            <p class="price-tier">Free Forever</p>
+            <p class="price-tier" data-i18n="freeTier">Free Forever</p>
             <p class="price-value">$0</p>
-            <p class="price-sub">No credit card. No account.</p>
+            <p class="price-sub" data-i18n="freeSub">No credit card. No account.</p>
             <ul class="price-list">
-              <li>Up to 3 Folders &amp; 10 Context Cards</li>
-              <li>1-Click Side Panel &amp; inline <code>/</code> quick-inject</li>
-              <li>5 Cross-AI Chat Handoffs per week</li>
-              <li>Built-in Local Secret Shield</li>
-              <li>Obsidian-ready Markdown (<code>.md</code>) export</li>
+              <li data-i18n="free1">Up to 3 Folders &amp; 10 Context Cards</li>
+              <li data-i18n="free2">1-Click Side Panel &amp; inline / quick-inject</li>
+              <li data-i18n="free3">5 Cross-AI Chat Handoffs per week</li>
+              <li data-i18n="free4">Built-in Local Secret Shield</li>
+              <li data-i18n="free5">Obsidian-ready Markdown (.md) export</li>
             </ul>
-            <a class="btn btn-secondary btn-full" href="https://chromewebstore.google.com/detail/mpchooddoocpkjlkbaelbnlphbkjjlle" target="_blank" rel="noopener noreferrer">Add to Chrome (Free)</a>
+            <a class="btn btn-secondary btn-full" href="https://chromewebstore.google.com/detail/mpchooddoocpkjlkbaelbnlphbkjjlle" target="_blank" rel="noopener noreferrer" data-i18n="ctaFreeBtn">Add to Chrome (Free)</a>
           </article>
 
           <article class="price-card price-card-pro">
-            <p class="price-tier">Early-Bird Pro</p>
-            <p class="price-value">$19 <span>one-time</span></p>
-            <p class="price-sub">Offline license key · Lifetime access to v1.x</p>
+            <p class="price-tier" data-i18n="proTier">Early-Bird Pro</p>
+            <p class="price-value">$19 <span data-i18n="proOnce">one-time</span></p>
+            <p class="price-sub" data-i18n="proSub">Offline license key · Lifetime access to v1.x</p>
             <ul class="price-list">
-              <li><strong>Unlimited</strong> Nested Folders &amp; Context Cards</li>
-              <li><strong>Unlimited</strong> Cross-AI Chat Handoffs across all 6 AIs</li>
-              <li><strong>Custom Secret Shield rules</strong> (company &amp; client names)</li>
-              <li><strong>Full JSON Vault Backup &amp; Restore</strong></li>
-              <li>Supports independent local-first development</li>
+              <li data-i18n="pro1">Unlimited Nested Folders &amp; Context Cards</li>
+              <li data-i18n="pro2">Unlimited Cross-AI Chat Handoffs across all 6 AIs</li>
+              <li data-i18n="pro3">Custom Secret Shield rules (company &amp; client names)</li>
+              <li data-i18n="pro4">Full JSON Vault Backup &amp; Restore</li>
+              <li data-i18n="pro5">Instant delivery via Ko-fi · Supports indie local-first software</li>
             </ul>
-            <a class="btn btn-primary btn-full" href="https://ko-fi.com/s/9e323f8d7e" target="_blank" rel="noopener noreferrer">Get Pro License Key ($19)</a>
+            <a class="btn btn-primary btn-full" href="https://ko-fi.com/s/9e323f8d7e" target="_blank" rel="noopener noreferrer" data-i18n="ctaProBtn">Get Pro License Key ($19)</a>
           </article>
         </div>
       </div>
@@ -196,7 +195,7 @@ Assistant: Also rotate token tl_0000111122223333444455556666 and check NIT 90012
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>ContextRelay v1.0.1 · 100% Local Chrome Extension by <a href="https://juanwar89.github.io/" target="_blank" rel="noopener noreferrer">@Juanwar89</a></span>
+      <span>ContextRelay v1.0.2 · 100% Local Chrome Extension by <a href="https://juanwar89.github.io/" target="_blank" rel="noopener noreferrer">@Juanwar89</a></span>
       <div class="footer-links">
         <a href="https://chromewebstore.google.com/detail/mpchooddoocpkjlkbaelbnlphbkjjlle" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
         <a href="privacy.html">Privacy Policy</a>
