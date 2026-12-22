@@ -60,7 +60,7 @@
       pro2: 'Unlimited Cross-AI Chat Handoffs across all 6 AIs',
       pro3: 'Custom Secret Shield rules (company & client names)',
       pro4: 'Full JSON Vault Backup & Restore',
-      pro5: 'Instant delivery via Ko-fi · Supports indie local-first software',
+      pro5: 'Instant delivery via Ko-fi · Redeem in Side Panel → Settings → License Key (CR-PRO-...) across Chrome profiles',
       ctaProBtn: 'Get Pro License Key ($19)'
     },
     es: {
@@ -114,7 +114,7 @@
       pro2: 'Traspasos de Chat ilimitados entre las 6 IAs',
       pro3: 'Reglas propias de Escudo de Secretos (clientes/empresas)',
       pro4: 'Respaldo y Restauración completa en JSON',
-      pro5: 'Entrega automática vía Ko-fi · Apoyas software local independiente',
+      pro5: 'Entrega automática vía Ko-fi · Actívala en Panel Lateral → Ajustes → Licencia (CR-PRO-...)',
       ctaProBtn: 'Obtener Licencia Pro ($19)'
     }
   };
